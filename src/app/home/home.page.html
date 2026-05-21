@@ -1,20 +1,70 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<header>
+  <div class="toolbar">
+    <h1>Registro de Evento</h1>
   </div>
-</ion-content>
+</header>
+
+<main class="ion-padding">
+  <form (ngSubmit)="crearEvento()">
+    
+    <div class="form-group ion-margin-bottom">
+      <label for="nombre">Nombre del Evento</label>
+      <input id="nombre" type="text" ngModel name="nombre" />
+    </div>
+    
+    <div class="error-container" *ngIf="eventoForm.get('nombre')?.touched && eventoForm.get('nombre')?.invalid">
+      <p class="error" *ngIf="eventoForm.get('nombre')?.errors?.['required']">
+        El nombre del evento es requerido.
+      </p>
+    </div>
+
+    <div class="form-group ion-margin-bottom">
+      <label for="lugar">Lugar</label>
+      <input id="lugar" type="text" formControlName="lugar" />
+    </div>
+    
+    <div class="error-container" *ngIf="eventoForm.get('lugar')?.touched && eventoForm.get('lugar')?.invalid">
+      <p class="error" *ngIf="eventoForm.get('lugar')?.errors?.['required']">
+        El lugar es obligatorio.
+      </p>
+      <p class="error" *ngIf="eventoForm.get('lugar')?.errors?.['minlength']">
+        El lugar debe tener mínimo 5 caracteres.
+      </p>
+    </div>
+
+    <div class="form-group ion-margin-bottom">
+      <label for="fecha">Fecha del evento</label>
+      <input id="fecha" type="date" formControlName="fecha" [min]="fechaMinima" />
+    </div>
+    
+    <div class="error-container" *ngIf="eventoForm.get('fecha')?.touched && eventoForm.get('fecha')?.invalid">
+      <p class="error" *ngIf="eventoForm.get('fecha')?.errors?.['required']">
+        La fecha es obligatoria.
+      </p>
+      <p class="error" *ngIf="eventoForm.get('fecha')?.errors?.['fechaInvalida']">
+        La fecha no puede ser menor a la fecha actual.
+      </p>
+    </div>
+
+    <div class="form-group ion-margin-bottom">
+      <label for="capacidad">Capacidad de asistentes</label>
+      <input id="capacidad" type="number" formControlName="capacidad" />
+    </div>
+    
+    <div class="error-container" *ngIf="eventoForm.get('capacidad')?.touched && eventoForm.get('capacidad')?.invalid">
+      <p class="error" *ngIf="eventoForm.get('capacidad')?.errors?.['required']">
+        La capacidad es obligatoria.
+      </p>
+      <p class="error" *ngIf="eventoForm.get('capacidad')?.errors?.['min']">
+        La capacidad debe ser mayor a 10 personas.
+      </p>
+    </div>
+
+    <div class="ion-padding-top">
+      <button type="submit" [disabled]="eventoForm.invalid">
+        Crear evento
+      </button>
+    </div>
+
+  </form>
+</main>
